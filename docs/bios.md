@@ -15,7 +15,7 @@ Orion-CD-Bios is an open source Sega CD boot ROM that replaces the stock one. It
 - Include the boot animation and boot audio from the Orion project, modeled on the PS1 BIOS approach in the orion-bios repo (ps1/, MIT, OpenBIOS based).
 - Fit the stock boot ROM size. The Sega CD boot ROM is 128 KB, and the board's socket takes a 27C1024 or 27C210 class part (Retrosix lists these). Keep the image at 128 KB.
 
-The orion-bios repo already holds the PS1 layout and build approach (xenocide21/orion-bios, MIT, commit 3e820a0). Orion-CD-Bios should be its own repository. The name and location are the owner's decision.
+The orion-bios repo already holds the PS1 layout and build approach (xenocide21/orion-bios, MIT, commit 3e820a0). Orion-CD-Bios lives in the orion-bios repo under `genesis/` (xenocide21/orion-bios, commit 8fec4bd, planned, not started). The owner chose this location, so it is not a separate repo.
 
 ## Licenses
 
