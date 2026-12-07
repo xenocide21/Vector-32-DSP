@@ -115,8 +115,8 @@ Every part used by Build B must appear in a list with its date and speed grade. 
 - Cart SRAM window (128 KB at $3E0000): a mapping, not a chip. The 512 KB part is listed above (3.7).
 - Bank latch: 74-series octal latch, standard.
 - Decoder PALs (for example, 22V10-class): standard. Speed grade: verify.
-- Dual-port or shared SRAM for the mailbox: verify. The Sega CD gate array already uses dual-ported Word RAM, which shows the technique existed in 1992.
-- SVP external bus timing: verify. Not yet checked (not searched this session).
+- Dual-port SRAM for the mailbox: decided (decision 14), IDT7134 x2. The Sega CD gate array already uses dual-ported Word RAM, which shows the technique existed in 1992.
+- SVP external bus timing: decided (decision 12). Confirm with test D-09.
 
 ## 5. Deviation log
 
@@ -157,6 +157,11 @@ Every change from stock is logged here with:
 
 10. **Sega CD drive speed:** 4x. It existed in the period but was expensive, so it is a plausible choice for a 1994-era build. The decoder must support 4x. The LC8951 limit is still unverified, and the quad-speed LC89513K's date needs checking.
 11. **Sega CD sub-CPU program RAM:** fast SRAM, not period DRAM. SRAM existed in the period but cost more, so it is a plausible choice. The 512 KB stock size is kept on the sub-CPU bus, and the larger Vector map (3.11) goes on top of it.
+
+12. **SVP external bus timing:** the SVP's external RAM uses the SSP1601's own bus timing, with glue logic adding no extra wait states. The SVP runs at about 23 MHz, the value the MAME SVP driver uses, and external RAM uses SRAM fast enough for that clock. Source: the SVP documentation was reverse-engineered and only partly checked on hardware, so test D-09 must confirm this on the emulator.
+13. **2 MB SDRAM expansion (32X):** one 16 Mbit SDRAM (2 MB x 8 layout to match the 32X bus width). The 16 Mbit SDRAM was first mass-produced in 1993, so the part is period-correct. Speed grade: at least 23 MHz, which covers the SH-2 clock. The 66 MHz grade shipped later, so it is not used.
+14. **Mailbox dual-port:** IDT7134 (4K x 8, 55 ns), two in parallel for a 4K x 16 mailbox. 55 ns covers the 68000 bus at 7.67 MHz. Part availability was taken from the period parts list and not re-checked this session.
+15. **32 Mbit ROM:** 32 Mbit mask ROM for the 8 MB ROM window (two parts, 3.9). A 40 Mbit cartridge shipped in 1994, so the size is period-correct. Cost is a production question and does not change the emulator design.
 
 Naming notes:
 - "DSP" is used because the platform's DSP is the SVP. The spec names the SVP explicitly wherever the chip is meant.
