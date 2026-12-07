@@ -147,7 +147,7 @@ Every change from stock is logged here with:
 4. **Name:** Vector-32-DSP. The spec is the Vector-32-DSP Architecture 1.0 specification, and the dev kit is the Vector SDK.
 5. **Banking:** hardware bank latches are the default. Software banking is not used in Build B.
 6. **Memory ceiling:** Build B uses the sizes in 3.6, 3.7, 3.9, and 3.11 as its memory target, to leave room for development. VRAM stays at 64 KB (3.10). Larger sizes need a period-part check first.
-7. **License and distribution:** the emulator is free and not sold. Libretro lists PicoDrive under MAME-based non-commercial terms. The MAME license is BSD-like, requires source to be redistributed when changed, and adds a non-commercial clause. The SVP code in the related Genesis Plus GX core carries separate non-commercial terms from the same original author, so PicoDrive's SVP code needs its own check. The raw LICENSE file could not be fetched in this session (rate-limited), so the exact text must be read before forking. Selling licensed software that runs on the platform is a separate decision for later.
+7. **License and distribution:** the emulator is free and not sold. PicoDrive's top-level COPYING forbids sale and commercial use. Several bundled cores carry their own non-commercial terms: Musashi (68000), CZ80 (Z80), the MAME-derived SH-2 core, and the Genesis Plus GX-derived CD code. DrZ80 is GPL v2 or later, and the SVP interpreter is BSD 3-clause. The SH-2 core is needed for 32X support, so the clash cannot be fixed by dropping it. Full table and options: docs/licensing.md. Decision needed: keep the platform non-commercial, or replace the non-commercial cores. Selling licensed software that runs on the platform is a separate decision for later.
 
 8. **Save window vs banked ROM (3.7, 3.9):** the top 128 KB of the 4 MB ROM window, $3E0000–$3FFFFF, is reserved for save RAM. ROM banks use $000000–$3DFFFF on every page. The save window keeps its stock address, so the header and Build A saves are unchanged. The save window has its own enable, with priority over the ROM latch, so a write there can never reach a ROM bank. Cost: about 256 KB of ROM capacity, leaving about 7.75 MB usable from 8 MB.
 9. **SH-2 access to main RAM (3.6):** arbitrated access. The SH-2 gets read and write access to a defined block of main RAM, granted by the arbiter, which holds the 68000 on its bus request line only during the grant. Shared data uses the SH-2's cache-through address range to avoid stale copies. The mailbox (3.4) stays for commands and signals. The grant length is logged as D-13.
@@ -174,7 +174,7 @@ Naming notes:
 ## 8. Next steps
 
 1. Verify the "verify" items in section 4 against datasheets.
-2. Read the PicoDrive LICENSE and confirm the fork terms.
+2. Read the PicoDrive license (done, see docs/licensing.md). Fetch the submodules and check their licenses.
 3. Confirm the publication scope in section 9.
 4. Freeze v1.0, then start the emulator fork.
 
