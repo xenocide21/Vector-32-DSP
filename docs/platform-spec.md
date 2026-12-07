@@ -186,7 +186,6 @@ Naming notes:
 
 1. Run the test plan (section 7) on the emulator build.
 2. Confirm the Sega CD program RAM chip count from a board scan.
-3. Do the trademark review of "Vector-32-DSP" before publication.
 4. Confirm the publication scope in section 9.
 
 ## 9. Publication scope (to confirm)
@@ -199,7 +198,7 @@ Naming notes:
 
 These notes record evidence and confirmations after the v1.0 freeze. They do not change any decision above. Changes to decisions go in a new version.
 
-- **Name:** the trademark check is done, and the name is Vector-32-DSP. The check found many unrelated "Vector" marks, mostly dead or cancelled. The owner has decided to use the full name for the platform and the SDK. The spelling with hyphens matches the repo and this spec. The owner may prefer "Vector 32 DSP" with spaces, which is a naming decision for later.
+- **Name:** the trademark check is done, and the name is Vector-32-DSP. The check found many unrelated "Vector" marks, mostly dead or cancelled. The owner has decided to use the full name for the platform and the SDK. The repository and this spec use hyphens. The emulator and console are named "Vector 32 DSP" with no hyphens (owner decision, 2026-12-06).
 - **Stock Sega CD board (Model 2 scan, 2026-12-06):** the board supports these period parts for the open items:
   - Program RAM: one Panasonic 256K x 16 DRAM (fast page mode). This settles the program RAM chip count as one part, 512 KB. Stock sub-CPU RAM is DRAM, so decision 11 (SRAM) is a deliberate Build B choice, not a copy of the stock design.
   - Word RAM: two Toshiba TC511664 parts, 256 KB total, which matches the 256 KB Word RAM total.
