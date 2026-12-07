@@ -1,6 +1,6 @@
 # Licensing notes for the emulator base
 
-Status: draft, from a read of the PicoDrive fork (xenocide21/picodrive, cloned at HEAD 26ecb2b) on 2026-12-06. The submodules were not fetched, so their terms are unchecked.
+Status: current as of 2026-12-06. Based on the PicoDrive fork (xenocide21/picodrive) and the libpicofe fork (xenocide21/libpicofe). The submodules cyclone68000, emu2413, libchdr, and dr_libs were not readable from the session, so their terms are unchecked.
 
 ## Top-level terms
 
@@ -18,14 +18,16 @@ This matches the emulator policy in the platform spec: the emulator is free and 
 |---|---|---|---|
 | PicoDrive core and most code | repo root, `pico/`, `platform/` | Top-level `COPYING` above | Not allowed |
 | Musashi 68000 core | `cpu/musashi/` | "may be freely used for non-commercial purposes" with notice kept | Not allowed |
-| DrZ80 Z80 core | `cpu/DrZ80/` | GNU GPL v2 or later (header) | Allowed under GPL, with source obligations |
+| DrZ80 Z80 core | `cpu/DrZ80/` | Header says GNU GPL v2 or later; its readme says free for non-commercial use. Conflicting. | Off by default and not in the release build |
+| FAME 68000 core | `cpu/fame/` | Distribution freely only in unmodified form; commercial use needs permission | Off by default. The tree copy is modified, so it is not in the release build. |
+| Cyclone 68000 core (submodule, fork xenocide21/cyclone68000) | `cpu/cyclone/` | Dual-licensed GPL 2.0 or MAME License. The project uses the MAME License option. | Not allowed under the MAME option. ARM only, so not used on x86. |
 | CZ80 Z80 core | `cpu/cz80/` | "freely distributed and used for any non commercial project," with credit | Not allowed |
 | SH-2 core (MAME-derived) | `cpu/sh2/mame/sh2.c` | "freeware for non-commercial purposes"; contact the author for commercial use | Not allowed without permission |
 | Genesis Plus GX-derived CD code | `pico/cd/cdd.c`, `cdc.c`, `gfx.c` | Same no-sale clause as `COPYING` | Not allowed |
 | SVP interpreter (ssp16) | `pico/carthw/svp/ssp16.c`, `ssp16.h` | BSD 3-clause | Allowed, with notice kept |
 | zlib | `zlib/` | zlib 1.2.3 license (to confirm the text) | Allowed, with notice kept |
 | libpicofe (fork xenocide21/libpicofe) | `platform/libpicofe/` | Tri-licensed: GPL 2 or later, LGPL 2.1 or later, or MAME License. The project uses the MAME License option. | Not allowed under the MAME option |
-| cyclone68000, emu2413, libchdr, dr_libs | submodules | Not fetched | Unchecked |
+| emu2413, libchdr, dr_libs | submodules | Not readable from the session | Unchecked |
 
 ## The conflict
 
@@ -50,14 +52,15 @@ Consequences:
 
 ## Required before publication
 
-- Fetch the submodules and read their license files.
+Trademark review is done (2026-12-06). The name is Vector-32-DSP, and the emulator and console are named Vector 32 DSP.
+
+- Read the license files of the submodules emu2413, libchdr, and dr_libs.
 - Confirm the zlib license text.
-- Trademark review of "Vector-32-DSP" (see spec section 6, naming notes).
-- Keep all bundled notices in the release.
+- Keep all bundled notices in the release, including the MAME License text for Cyclone and libpicofe, and the complete PicoDrive source.
 - Merge `license-cz80-only` in xenocide21/picodrive after a build test.
-- Cyclone 68000 (submodule, fork xenocide21/cyclone68000): not used on x86. If it is ever included, ship the MAME License text and state that the MAME option was chosen.
-- FAME 68000 (`cpu/fame`) is no longer the default on other platforms. Its terms allow distribution only in unmodified form, and this tree's copy is modified. Remove it or get permission before release.
-- Build test for the x86 defaults has not run. It needs the libpicofe submodule, which was not readable from this session.
+- Fetch libpicofe into the build so the x86 build can run. The fork is licensed under the MAME option (see below).
+- Remove FAME from the release tree, or get the author's permission for a modified copy.
+- Build test for the x86 defaults has not run.
 
 ## libpicofe
 
