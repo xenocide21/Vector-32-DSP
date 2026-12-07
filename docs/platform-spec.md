@@ -108,6 +108,9 @@ Every part used by Build B must appear in a list with its date and speed grade. 
 - VDP VRAM: external DRAM verified (3.10). Size verified at 64 KB, held in two 64K x 4 DRAM chips on a 16-bit bus. The VDP address register is 14 bits, which covers 64 KB in word addresses. The VDP address width is verified.
 - Sega CD RAM: totals verified (512 KB program, 256 KB Word RAM, 64 KB PCM). One parts list shows eight 64K x 4 program RAM chips (256 KB total), which conflicts with the 512 KB total. The official totals take precedence. Verify the chip count before v1.0. Checked 2026-12-06: Sega Retro and Retrosix give 512 KB program RAM built from one 256K x 16 part or four 256K x 4 parts. A retrotechcollection parts list gives eight 64K x 4 chips (256 KB), so that source conflicts. Still open: confirm the chip count from a board scan.
 - Sega CD sub-CPU clock: 12.5 MHz verified.
+- Sega CD official RAM totals (Sega Retro, pasted by the owner 2026-12-06): program RAM 512 KB, Word RAM 256 KB (VRAM 2 Mbit), PCM 64 KB, CD cache 16 KB, backup RAM 8 KB, boot ROM 128 KB, memory card 128 KB, system total 856 KB. This settles the program RAM size as 512 KB. The chip count is still open.
+- Sega CD sub-CPU RAM: a Sega Retro bandwidth note lists the 512 KB program RAM as 16-bit FPM DRAM at 12.5 MHz. Decision 3.12 assumes fast SRAM, so this conflicts. The speed grade must be settled before v1.0.
+- Sega CD CD-ROM speed: the original drive is 1x (150 KB/s). An 8x drive (1,200 KB/s) appeared around 1996, after the 1994 part window. A double-speed (2x) drive dates from 1993. The decoder (Sanyo LC8951) speed limit has not been confirmed from a public datasheet. Open decision: 2x or 4x for period parts, or 8x as a post-1994 part.
 - Speed grades for every RAM and decoder part: verify (3.12).
 - Cart SRAM window (128 KB at $3E0000): a mapping, not a chip. The 512 KB part is listed above (3.7).
 - Bank latch: 74-series octal latch, standard.
