@@ -39,7 +39,7 @@ The whole platform is free and non-commercial. That covers the emulator, the Vec
 Action taken (branch `license-cz80-only` in xenocide21/picodrive, pending merge):
 
 - Z80: DrZ80 is off by default, and CZ80 is the Z80 core (commit 4d5c8aa). DrZ80's header says GPL, but its readme says non-commercial, so the terms conflict either way.
-- 68000: Musashi is the default core on ARM and other platforms (commit e66b737). Cyclone 68000 is GPL 2.0 and cannot be combined with non-commercial terms. FAME allows distribution only in unmodified form, and this tree's copy is modified. Musashi is non-commercial with the notice kept, which fits the platform. It is slower than Cyclone, so performance needs checking. DrZ80's header says GPL, but its own readme says "Free for non-commercial use," so the terms conflict either way. Removing it avoids the question.
+- 68000: Cyclone 68000 is dual-licensed under GPL 2.0 or the MAME License. We use the MAME License option. Its text matches PicoDrive's COPYING (no sale, no commercial use, modified source shipped), so the terms are the same. Cyclone stays the ARM default for speed (commit 1ad7231). On other platforms, Musashi is the default (commit e66b737). FAME is not used by default, because its terms allow distribution only in unmodified form.
 
 Consequences:
 
@@ -53,6 +53,6 @@ Consequences:
 - Trademark review of "Vector-32-DSP" (see spec section 6, naming notes).
 - Keep all bundled notices in the release.
 - Merge `license-cz80-only` in xenocide21/picodrive after a build test.
-- Cyclone 68000 (GPL 2.0, submodule) is no longer the default on ARM, and its fork is xenocide21/cyclone68000. Decide whether to drop it from the release tree entirely.
+- Cyclone 68000 (submodule, fork xenocide21/cyclone68000): ship the MAME License text with it, and state that the MAME option was chosen.
 - FAME 68000 (`cpu/fame`) is no longer the default on other platforms. Its terms allow distribution only in unmodified form, and this tree's copy is modified. Remove it or get permission before release.
-- Build test for the Musashi-default configuration (ARM and x86) has not run.
+- Build test for the ARM and x86 defaults has not run.
