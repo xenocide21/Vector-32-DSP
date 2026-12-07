@@ -36,10 +36,11 @@ The conflict only matters if the emulator is sold or bundled into a product sold
 
 The whole platform is free and non-commercial. That covers the emulator, the Vector SDK, and everything released to support the platform. The complete PicoDrive source ships with the emulator release, as its license requires. Nothing in the platform or its support releases is sold, and none of it is bundled into a paid product.
 
-Action taken (branch `license-cz80-only` in xenocide21/picodrive, pending merge):
+Action taken (branch `license-cz80-only` in xenocide21/picodrive, pending review):
 
-- Z80: DrZ80 is off by default, and CZ80 is the Z80 core (commit 4d5c8aa). DrZ80's header says GPL, but its readme says non-commercial, so the terms conflict either way.
-- 68000: Cyclone 68000 is dual-licensed under GPL 2.0 or the MAME License. We use the MAME License option. Its text matches PicoDrive's COPYING (no sale, no commercial use, modified source shipped), so the terms are the same. Cyclone stays the ARM default for speed (commit 1ad7231). On other platforms, Musashi is the default (commit e66b737). FAME is not used by default, because its terms allow distribution only in unmodified form.
+- Z80: CZ80 is the default, and DrZ80 is off. DrZ80's header says GPL, but its readme says non-commercial, so the terms conflict either way.
+- 68000 on x86: Musashi is the default, which is non-commercial with the notice kept. FAME is off, because its license allows distribution only in unmodified form and this tree's copy is modified.
+- Cyclone 68000 is ARM-only, so it isn't used on x86. It is dual-licensed under GPL 2.0 or the MAME License, and the project holds it under the MAME option, whose text matches PicoDrive's COPYING. The ARM changes on the branch (commits 4d5c8aa, 1ad7231) are not needed for the x86 platform.
 
 Consequences:
 
@@ -53,6 +54,6 @@ Consequences:
 - Trademark review of "Vector-32-DSP" (see spec section 6, naming notes).
 - Keep all bundled notices in the release.
 - Merge `license-cz80-only` in xenocide21/picodrive after a build test.
-- Cyclone 68000 (submodule, fork xenocide21/cyclone68000): ship the MAME License text with it, and state that the MAME option was chosen.
+- Cyclone 68000 (submodule, fork xenocide21/cyclone68000): not used on x86. If it is ever included, ship the MAME License text and state that the MAME option was chosen.
 - FAME 68000 (`cpu/fame`) is no longer the default on other platforms. Its terms allow distribution only in unmodified form, and this tree's copy is modified. Remove it or get permission before release.
-- Build test for the ARM and x86 defaults has not run.
+- Build test for the x86 defaults has not run. It needs the libpicofe submodule, which was not readable from this session.
