@@ -209,3 +209,7 @@ These notes record evidence and confirmations after the v1.0 freeze. They do not
   - Sub-CPU: MC68HC000 marked "12," consistent with the 12.5 MHz clock in section 3.11.
 - **Mailbox dual-port (decision 14):** the IDT7134 datasheets confirm 4K x 8 at 55 ns. Period availability in 1994 is still unconfirmed.
 - **Licensing:** libpicofe is tri-licensed under GPL 2 or later, LGPL 2.1 or later, and the MAME License. The project uses the MAME License option, which matches the platform's terms. See docs/licensing.md.
+
+- **Naming (owner decision, 2026-12-06):** the repository and this spec use "Vector-32-DSP" with hyphens. The name of the emulator and the console has no hyphens: "Vector 32 DSP". The SDK is the "Vector SDK".
+- **Decision 10 detail (4x decoder):** the decoder is the Sanyo LC89515, a version of the LC8951 with compatible registers. Its excerpted datasheet gives a host transfer rate of up to 2.3 MB/s, which is well above the 4x disc rate of 600 KB/s. The excerpts do not state the disc speed the LC89515 supports. The successor parts document quad speed at a 33.8688 MHz clock, and the LC89512W sibling says quad speed needs 70 ns SRAM. Build B uses a 33.8688 MHz decoder clock and 70 ns SRAM for the decoder buffer. The full LC89515 datasheet must confirm 4x before v1.0 is treated as final.
+
