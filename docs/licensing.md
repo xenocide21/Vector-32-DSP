@@ -36,7 +36,10 @@ The conflict only matters if the emulator is sold or bundled into a product sold
 
 The whole platform is free and non-commercial. That covers the emulator, the Vector SDK, and everything released to support the platform. The complete PicoDrive source ships with the emulator release, as its license requires. Nothing in the platform or its support releases is sold, and none of it is bundled into a paid product.
 
-Action taken: DrZ80 is off by default on ARM builds, and CZ80 is the Z80 core (branch `license-cz80-only` in xenocide21/picodrive, commit 4d5c8aa, pending merge). DrZ80's header says GPL, but its own readme says "Free for non-commercial use," so the terms conflict either way. Removing it avoids the question.
+Action taken (branch `license-cz80-only` in xenocide21/picodrive, pending merge):
+
+- Z80: DrZ80 is off by default, and CZ80 is the Z80 core (commit 4d5c8aa). DrZ80's header says GPL, but its readme says non-commercial, so the terms conflict either way.
+- 68000: Musashi is the default core on ARM and other platforms (commit e66b737). Cyclone 68000 is GPL 2.0 and cannot be combined with non-commercial terms. FAME allows distribution only in unmodified form, and this tree's copy is modified. Musashi is non-commercial with the notice kept, which fits the platform. It is slower than Cyclone, so performance needs checking. DrZ80's header says GPL, but its own readme says "Free for non-commercial use," so the terms conflict either way. Removing it avoids the question.
 
 Consequences:
 
@@ -50,4 +53,6 @@ Consequences:
 - Trademark review of "Vector-32-DSP" (see spec section 6, naming notes).
 - Keep all bundled notices in the release.
 - Merge `license-cz80-only` in xenocide21/picodrive after a build test.
-- Check the Cyclone 68000 submodule (cpu/cyclone). ARM builds use it by default, and its terms were not readable from this session.
+- Cyclone 68000 (GPL 2.0, submodule) is no longer the default on ARM, and its fork is xenocide21/cyclone68000. Decide whether to drop it from the release tree entirely.
+- FAME 68000 (`cpu/fame`) is no longer the default on other platforms. Its terms allow distribution only in unmodified form, and this tree's copy is modified. Remove it or get permission before release.
+- Build test for the Musashi-default configuration (ARM and x86) has not run.
