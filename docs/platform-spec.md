@@ -194,3 +194,18 @@ Naming notes:
 - Publish: the Vector-32-DSP Architecture 1.0 spec, the emulator platform definition, and the Vector SDK.
 - Do not include Sega's ROMs, BIOS files, or other copyrighted material. Stock compatibility runs user-supplied ROMs and BIOS only.
 - Describe the platform as emulated. Publishing "hardware" and "firmware" means the spec and firmware for the emulated machine, not a board anyone can build, unless that changes later.
+
+## 10. Post-freeze notes (2026-12-06)
+
+These notes record evidence and confirmations after the v1.0 freeze. They do not change any decision above. Changes to decisions go in a new version.
+
+- **Name:** the trademark check is done, and the name is Vector-32-DSP. The check found many unrelated "Vector" marks, mostly dead or cancelled. The owner has decided to use the full name for the platform and the SDK. The spelling with hyphens matches the repo and this spec. The owner may prefer "Vector 32 DSP" with spaces, which is a naming decision for later.
+- **Stock Sega CD board (Model 2 scan, 2026-12-06):** the board supports these period parts for the open items:
+  - Program RAM: one Panasonic 256K x 16 DRAM (fast page mode). This settles the program RAM chip count as one part, 512 KB. Stock sub-CPU RAM is DRAM, so decision 11 (SRAM) is a deliberate Build B choice, not a copy of the stock design.
+  - Word RAM: two Toshiba TC511664 parts, 256 KB total, which matches the 256 KB Word RAM total.
+  - PCM sample RAM: two Sharp LH5P832 parts, 32K x 8 pseudo-static RAM, 64 KB total, which matches the 64 KB PCM total.
+  - Backup RAM: one MB8464A part, 8K x 8, which matches the 8 KB backup total.
+  - CD-ROM decoder: Sanyo LC89515. Its datasheet describes it as an improved LC8951 with error correction for high speed. Its speed grade for 4x is not confirmed from the datasheet excerpt, so decision 10 still needs that check.
+  - Sub-CPU: MC68HC000 marked "12," consistent with the 12.5 MHz clock in section 3.11.
+- **Mailbox dual-port (decision 14):** the IDT7134 datasheets confirm 4K x 8 at 55 ns. Period availability in 1994 is still unconfirmed.
+- **Licensing:** libpicofe is tri-licensed under GPL 2 or later, LGPL 2.1 or later, and the MAME License. The project uses the MAME License option, which matches the platform's terms. See docs/licensing.md.

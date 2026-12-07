@@ -24,7 +24,8 @@ This matches the emulator policy in the platform spec: the emulator is free and 
 | Genesis Plus GX-derived CD code | `pico/cd/cdd.c`, `cdc.c`, `gfx.c` | Same no-sale clause as `COPYING` | Not allowed |
 | SVP interpreter (ssp16) | `pico/carthw/svp/ssp16.c`, `ssp16.h` | BSD 3-clause | Allowed, with notice kept |
 | zlib | `zlib/` | zlib 1.2.3 license (to confirm the text) | Allowed, with notice kept |
-| libpicofe, cyclone68000, emu2413, libchdr, dr_libs | submodules | Not fetched | Unchecked |
+| libpicofe (fork xenocide21/libpicofe) | `platform/libpicofe/` | Tri-licensed: GPL 2 or later, LGPL 2.1 or later, or MAME License. The project uses the MAME License option. | Not allowed under the MAME option |
+| cyclone68000, emu2413, libchdr, dr_libs | submodules | Not fetched | Unchecked |
 
 ## The conflict
 
@@ -57,3 +58,7 @@ Consequences:
 - Cyclone 68000 (submodule, fork xenocide21/cyclone68000): not used on x86. If it is ever included, ship the MAME License text and state that the MAME option was chosen.
 - FAME 68000 (`cpu/fame`) is no longer the default on other platforms. Its terms allow distribution only in unmodified form, and this tree's copy is modified. Remove it or get permission before release.
 - Build test for the x86 defaults has not run. It needs the libpicofe submodule, which was not readable from this session.
+
+## libpicofe
+
+The libpicofe fork is tri-licensed under GPL 2 or later, LGPL 2.1 or later, and the MAME License. The project uses the MAME License option, so its terms match PicoDrive's COPYING.
