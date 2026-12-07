@@ -59,9 +59,9 @@ Each change lists the reason and why a 1994 team could have built it.
 - Build B: the SVP and 32X share a mailbox through the arbiter in 3.4. The SVP's own bus is not changed.
 - Period plausibility: same as 3.4.
 
-### 3.6 Expanded work RAM
-- Stock: the 68000 and SH-2 use the console's and 32X's own RAM, which is small by modern standards.
-- Build B: a shared external work RAM of 1 MB, built from two period 4 Mbit x8 SRAMs, is mapped to both CPU sides through the arbiter. The chips are not replaced or sped up; only the amount of external RAM grows.
+### 3.6 Main work RAM (68000 side)
+- Stock: 64 KB of work RAM at $FF0000. No large external RAM.
+- Build B: 4 MB of external main RAM, built from eight period 4 Mbit x8 SRAMs (512 KB each). It is mapped at $400000–$7FFFFF in the Vector map. That range is Sega CD expansion space in stock Mode 1, so the Vector map moves that window. Stock mode keeps it. The 64 KB work RAM at $FF0000 stays. The SH-2 reaches main RAM through the arbiter (3.3).
 - Period plausibility: 4 Mbit SRAM existed by the mid-1990s. Cost is a design concern, not a period-availability one. Speed grade: verify.
 
 ### 3.7 Expanded cartridge SRAM with a banked window
@@ -74,11 +74,28 @@ Each change lists the reason and why a 1994 team could have built it.
 - Build B: external RAM or banked ROM can be attached to the SVP's external bus through a decoder PAL. The SVP's internal RAM is unchanged.
 - Period plausibility: adding external memory to a bus-attached DSP was a standard board-level technique. The exact SVP external-bus timing: verify against a datasheet.
 
+### 3.9 ROM capacity
+- Stock: cart ROM at $000000–$3FFFFF, a 4 MB window.
+- Build B: 8 MB default ROM, built from two period 32 Mbit mask ROMs. The 68000 still sees a 4 MB window at $000000–$3FFFFF, and the bank latch (3.1) selects which 4 MB page is in it. 16 MB is out of scope for v1.0 unless period mask ROM sizes and cost are checked.
+- Period plausibility: the bank latch is standard. 32 Mbit mask ROMs and their cost are verify items.
+
+### 3.10 VDP video memory
+- Stock: 64 KB of VRAM, external to the VDP chip (verify). The VDP's address width caps VRAM at 64 KB for any VDP.
+- Build B: VRAM stays at 64 KB. More VRAM would need a different VDP address width, which the design rule forbids. The extra main RAM (3.6) is available to the CPUs. It reaches VRAM by CPU copy or DMA, as on stock hardware.
+- Period plausibility: not applicable. The limit is the chip's address width. Verify the VDP address width and the external VRAM against the VDP reference.
+
+### 3.11 Sega CD and 32X RAM expansion
+- Stock: Sega CD sub-CPU program RAM, Word RAM, and PCM RAM at their stock sizes (verify). 32X SH-2-side RAM at 256 KB.
+- Build B: Sega CD program RAM expanded to 2 MB, built from four period 4 Mbit x8 SRAMs and mapped in the sub-CPU's own address space through a bank latch. 32X SH-2-side RAM expanded to 2 MB, built from period DRAM or SDRAM (verify). Word RAM and PCM RAM keep their stock sizes.
+- Period plausibility: only the RAM chips change. The sub-CPU and SH-2 limits stay. SDRAM existed by 1993 (verify).
+
 ## 4. Period parts check
 
 Every part used by Build B must appear in a list with its date and speed grade. The list is part of this spec. Items marked "verify" need a datasheet check before v1.0.
 
-- 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (two parts) and 3.7 (one part).
+- 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (eight parts), 3.7 (one part), and 3.11 (four parts).
+- 32 Mbit mask ROM, period availability and cost: verify. Used for 3.9 (two parts).
+- SDRAM or DRAM for the 32X's 2 MB RAM: verify (3.11).
 - 128 KB SRAM for the stock cart window: verify.
 - Bank latch: 74-series octal latch, standard.
 - Decoder PALs (for example, 22V10-class): standard. Speed grade: verify.
@@ -104,6 +121,9 @@ Every change from stock is logged here with:
 | D-07 | 1 MB shared external work RAM | Chip speed unchanged | Two 4 Mbit SRAM | Large-world games |
 | D-08 | 512 KB cart SRAM with banked 128 KB window | SRAM access time | Bank latch | Save and bulk-data games |
 | D-09 | External RAM or ROM on SVP bus | SVP internal RAM | Decoder PAL | SVP games needing more data |
+| D-10 | 4 MB main RAM at $400000–$7FFFFF (Vector map only) | 68000 bus timing | Eight 4 Mbit SRAM | Large-world games |
+| D-11 | 8 MB ROM via bank latch | Mask ROM access time | Two 32 Mbit mask ROMs | Large ROM games |
+| D-12 | Sega CD program RAM and 32X RAM expanded to 2 MB | Sub-CPU and SH-2 limits | SRAM and DRAM/SDRAM | Large CD and 32X games |
 
 ## 6. Decisions
 
@@ -112,7 +132,7 @@ Every change from stock is logged here with:
 3. **Stock compatibility flag:** confirmed. The platform detects the ROM type from its header (MD, 32X, CD ISO, or SVP) and runs it on the stock map, with no 32X support for MD-only ROMs. Build B's custom map applies only to Vector-32-DSP ROMs.
 4. **Name:** Vector-32-DSP. The spec is the Vector-32-DSP Architecture 1.0 specification, and the dev kit is the Vector SDK.
 5. **Banking:** hardware bank latches are the default. Software banking is not used in Build B.
-6. **Memory ceiling:** Build B uses the sizes in 3.6 and 3.7 as its memory target, to leave room for development. Larger sizes need a period-part check first.
+6. **Memory ceiling:** Build B uses the sizes in 3.6, 3.7, 3.9, and 3.11 as its memory target, to leave room for development. VRAM stays at 64 KB (3.10). Larger sizes need a period-part check first.
 7. **License and distribution:** the emulator is free and not sold. The base is PicoDrive under its non-commercial license, so the upstream LICENSE must be read before forking. Selling licensed software that runs on the platform is a separate decision for later.
 
 Naming notes:
@@ -129,6 +149,9 @@ Naming notes:
 - D-07: a 1 MB work RAM test passes across both CPU sides.
 - D-08: a save test reads and writes all four 128 KB pages of the banked SRAM.
 - D-09: an SVP test reads and writes external RAM and leaves internal RAM unchanged.
+- D-10: a 4 MB main RAM test passes across the full range in the Vector map.
+- D-11: an 8 MB ROM test reads every 4 MB page through the latch.
+- D-12: a Sega CD and 32X RAM test passes across the expanded ranges.
 
 ## 8. Next steps
 
