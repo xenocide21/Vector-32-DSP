@@ -32,11 +32,15 @@ The top-level no-sale clause and the non-commercial terms of the Musashi, CZ80, 
 
 The conflict only matters if the emulator is sold or bundled into a product sold for profit. The project decision is not to sell the emulator, so the conflict does not block the free release. It does block the later plan to sell licensed software that runs on the platform, if that software is bundled with the emulator.
 
-## Options (decision needed)
+## Decision (2026-12-06)
 
-1. Keep the platform free and non-commercial. Ship the emulator under the current terms and never bundle it with paid software.
-2. Replace the non-commercial cores (SH-2, 68000, Z80) with permissively licensed ones, so the emulator can be sold or bundled later. This is real engineering work and needs a new SH-2 core in particular.
-3. Keep the free release and decide later, after the cores are checked.
+The whole platform is free and non-commercial. That covers the emulator, the Vector SDK, and everything released to support the platform. Nothing in the platform or its support releases is sold, and none of it is bundled into a paid product.
+
+Consequences:
+
+- The non-commercial cores (Musashi, CZ80, the SH-2 core, and the Genesis Plus GX-derived CD code) stay as they are. No replacement work is needed.
+- DrZ80 is GPL v2 or later. The GPL does not allow extra restrictions on its recipients, so combining it into a binary distributed under non-commercial terms conflicts with it. This needs a fix before publication: replace DrZ80 with a non-GPL Z80 core, or relicense the combined binary under GPL terms. Open item.
+- Selling games that run on the platform is a separate later decision. Such games cannot ship with the emulator.
 
 ## Required before publication
 
@@ -44,3 +48,4 @@ The conflict only matters if the emulator is sold or bundled into a product sold
 - Confirm the zlib license text.
 - Trademark review of "Vector-32-DSP" (see spec section 6, naming notes).
 - Keep all bundled notices in the release.
+- Resolve the DrZ80 GPL conflict (see Decision above).
