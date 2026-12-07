@@ -109,8 +109,8 @@ Every part used by Build B must appear in a list with its date and speed grade. 
 - Sega CD RAM: totals verified (512 KB program, 256 KB Word RAM, 64 KB PCM). One parts list shows eight 64K x 4 program RAM chips (256 KB total), which conflicts with the 512 KB total. The official totals take precedence. Verify the chip count before v1.0. Checked 2026-12-06: Sega Retro and Retrosix give 512 KB program RAM built from one 256K x 16 part or four 256K x 4 parts. A retrotechcollection parts list gives eight 64K x 4 chips (256 KB), so that source conflicts. Still open: confirm the chip count from a board scan.
 - Sega CD sub-CPU clock: 12.5 MHz verified.
 - Sega CD official RAM totals (Sega Retro, pasted by the owner 2026-12-06): program RAM 512 KB, Word RAM 256 KB (VRAM 2 Mbit), PCM 64 KB, CD cache 16 KB, backup RAM 8 KB, boot ROM 128 KB, memory card 128 KB, system total 856 KB. This settles the program RAM size as 512 KB. The chip count is still open.
-- Sega CD sub-CPU RAM: a Sega Retro bandwidth note lists the 512 KB program RAM as 16-bit FPM DRAM at 12.5 MHz. Decision 3.12 assumes fast SRAM, so this conflicts. The speed grade must be settled before v1.0.
-- Sega CD CD-ROM speed: the original drive is 1x (150 KB/s). An 8x drive (1,200 KB/s) appeared around 1996, after the 1994 part window. A double-speed (2x) drive dates from 1993. The decoder (Sanyo LC8951) speed limit has not been confirmed from a public datasheet. Open decision: 2x or 4x for period parts, or 8x as a post-1994 part.
+- Sega CD sub-CPU RAM: a Sega Retro bandwidth note lists the 512 KB program RAM as 16-bit FPM DRAM at 12.5 MHz. Decision 3.12 assumes fast SRAM, so this conflicts. Decision 11: fast SRAM on the sub-CPU bus. Speed grade still to be checked for the chosen part.
+- Sega CD CD-ROM speed: the original drive is 1x (150 KB/s). An 8x drive (1,200 KB/s) appeared around 1996, after the 1994 part window. A double-speed (2x) drive dates from 1993. The decoder (Sanyo LC8951) speed limit has not been confirmed from a public datasheet. Decision 10: 4x (see section 6).
 - Speed grades for every RAM and decoder part: verify (3.12).
 - Cart SRAM window (128 KB at $3E0000): a mapping, not a chip. The 512 KB part is listed above (3.7).
 - Bank latch: 74-series octal latch, standard.
@@ -154,6 +154,9 @@ Every change from stock is logged here with:
 
 8. **Save window vs banked ROM (3.7, 3.9):** the top 128 KB of the 4 MB ROM window, $3E0000–$3FFFFF, is reserved for save RAM. ROM banks use $000000–$3DFFFF on every page. The save window keeps its stock address, so the header and Build A saves are unchanged. The save window has its own enable, with priority over the ROM latch, so a write there can never reach a ROM bank. Cost: about 256 KB of ROM capacity, leaving about 7.75 MB usable from 8 MB.
 9. **SH-2 access to main RAM (3.6):** arbitrated access. The SH-2 gets read and write access to a defined block of main RAM, granted by the arbiter, which holds the 68000 on its bus request line only during the grant. Shared data uses the SH-2's cache-through address range to avoid stale copies. The mailbox (3.4) stays for commands and signals. The grant length is logged as D-13.
+
+10. **Sega CD drive speed:** 4x. It existed in the period but was expensive, so it is a plausible choice for a 1994-era build. The decoder must support 4x. The LC8951 limit is still unverified, and the quad-speed LC89513K's date needs checking.
+11. **Sega CD sub-CPU program RAM:** fast SRAM, not period DRAM. SRAM existed in the period but cost more, so it is a plausible choice. The 512 KB stock size is kept on the sub-CPU bus, and the larger Vector map (3.11) goes on top of it.
 
 Naming notes:
 - "DSP" is used because the platform's DSP is the SVP. The spec names the SVP explicitly wherever the chip is meant.
