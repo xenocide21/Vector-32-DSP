@@ -34,12 +34,13 @@ The conflict only matters if the emulator is sold or bundled into a product sold
 
 ## Decision (2026-12-06)
 
-The whole platform is free and non-commercial. That covers the emulator, the Vector SDK, and everything released to support the platform. Nothing in the platform or its support releases is sold, and none of it is bundled into a paid product.
+The whole platform is free and non-commercial. That covers the emulator, the Vector SDK, and everything released to support the platform. The complete PicoDrive source ships with the emulator release, as its license requires. Nothing in the platform or its support releases is sold, and none of it is bundled into a paid product.
+
+Action taken: DrZ80 is off by default on ARM builds, and CZ80 is the Z80 core (branch `license-cz80-only` in xenocide21/picodrive, commit 4d5c8aa, pending merge). DrZ80's header says GPL, but its own readme says "Free for non-commercial use," so the terms conflict either way. Removing it avoids the question.
 
 Consequences:
 
-- The non-commercial cores (Musashi, CZ80, the SH-2 core, and the Genesis Plus GX-derived CD code) stay as they are. No replacement work is needed.
-- DrZ80 is GPL v2 or later. The GPL does not allow extra restrictions on its recipients, so combining it into a binary distributed under non-commercial terms conflicts with it. This needs a fix before publication: replace DrZ80 with a non-GPL Z80 core, or relicense the combined binary under GPL terms. Open item.
+- The remaining non-commercial cores (Musashi, CZ80, the SH-2 core, and the Genesis Plus GX-derived CD code) stay. Their terms are compatible with a free, non-commercial release.
 - Selling games that run on the platform is a separate later decision. Such games cannot ship with the emulator.
 
 ## Required before publication
@@ -48,4 +49,5 @@ Consequences:
 - Confirm the zlib license text.
 - Trademark review of "Vector-32-DSP" (see spec section 6, naming notes).
 - Keep all bundled notices in the release.
-- Resolve the DrZ80 GPL conflict (see Decision above).
+- Merge `license-cz80-only` in xenocide21/picodrive after a build test.
+- Check the Cyclone 68000 submodule (cpu/cyclone). ARM builds use it by default, and its terms were not readable from this session.
