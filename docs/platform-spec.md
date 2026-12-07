@@ -89,13 +89,23 @@ Each change lists the reason and why a 1994 team could have built it.
 - Build B: Sega CD program RAM expanded to 2 MB, built from four period 4 Mbit x8 SRAMs and mapped in the sub-CPU's own address space through a bank latch. 32X SH-2-side RAM expanded to 2 MB, built from period DRAM or SDRAM (verify). Word RAM and PCM RAM keep their stock sizes.
 - Period plausibility: only the RAM chips change. The sub-CPU and SH-2 limits stay. SDRAM existed by 1993 (verify).
 
+### 3.12 RAM speed grades and PAL decoding
+- Rule: each RAM's speed grade is chosen from the bus timing of the CPU that uses it. The fastest available part is not the default. A faster part gives no benefit to a CPU whose bus cycle is already longer than the part's access time.
+- 68000 main RAM (3.6, 7.6 MHz): the bus cycle is about 0.5 µs, so a period 150 to 200 ns SRAM should run with no wait states. The exact timing margin is a verify item.
+- Sega CD sub-CPU RAM (3.11): the sub-CPU's clock is verify (about 12.5 MHz), so period SRAM at 150 ns or faster should run with no wait states.
+- SH-2 RAM (3.11, 23 MHz): this is the case where faster RAM matters. Use the fastest period SDRAM or SRAM that meets the SH-2 bus timing. Use burst access where the SH-2 supports it. Any wait states are logged as D-06.
+- Cart SRAM (3.7): a period part at the 68000's timing is enough. Save data is not speed-critical.
+- PAL and 74-series decoders: use PAL 22V10-class or faster parts for chip-select and bank decoding on the critical path. A slow decoder adds delay on every access, so decode speed matters more than RAM speed for the latched windows (3.1, 3.9).
+- Period plausibility: period SRAM and SDRAM existed in these speed grades. Speed grade for each part is a verify item in section 4.
+
 ## 4. Period parts check
 
 Every part used by Build B must appear in a list with its date and speed grade. The list is part of this spec. Items marked "verify" need a datasheet check before v1.0.
 
 - 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (eight parts), 3.7 (one part), and 3.11 (four parts).
 - 32 Mbit mask ROM, period availability and cost: verify. Used for 3.9 (two parts).
-- SDRAM or DRAM for the 32X's 2 MB RAM: verify (3.11).
+- SDRAM or DRAM for the 32X's 2 MB RAM: verify (3.11). Speed grade must meet the SH-2 bus timing (3.12).
+- Speed grades for every RAM and decoder part: verify (3.12).
 - 128 KB SRAM for the stock cart window: verify.
 - Bank latch: 74-series octal latch, standard.
 - Decoder PALs (for example, 22V10-class): standard. Speed grade: verify.
