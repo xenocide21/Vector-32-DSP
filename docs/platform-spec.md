@@ -61,12 +61,12 @@ Each change lists the reason and why a 1994 team could have built it.
 
 ### 3.6 Main work RAM (68000 side)
 - Stock: 64 KB of work RAM at $FF0000. No large external RAM.
-- Build B: 4 MB of external main RAM, built from eight period 4 Mbit x8 SRAMs (512 KB each). It is mapped at $400000–$7FFFFF in the Vector map. That range is Sega CD expansion space in stock Mode 1, so the Vector map moves that window. Stock mode keeps it. The 64 KB work RAM at $FF0000 stays. The SH-2's access to main RAM is an open item (section 6).
+- Build B: 4 MB of external main RAM, built from eight period 4 Mbit x8 SRAMs (512 KB each). It is mapped at $400000–$7FFFFF in the Vector map. That range is Sega CD expansion space in stock Mode 1, so the Vector map moves that window. Stock mode keeps it. The 64 KB work RAM at $FF0000 stays. The SH-2 accesses main RAM through arbitrated access (section 6, decision 9).
 - Period plausibility: 4 Mbit SRAM existed by the mid-1990s. Cost is a design concern, not a period-availability one. Speed grade: verify.
 
 ### 3.7 Expanded cartridge SRAM with a banked window
 - Stock: 128 KB of save RAM at $3E0000–$3FFFFF, accessed from the 68000 only.
-- Build B: 512 KB of cart SRAM, built from one period 4 Mbit x8 SRAM. The 68000 still sees the same 128 KB window at $3E0000–$3FFFFF. A dedicated SRAM bank latch, separate from the ROM latch (3.1, 3.9), selects which 128 KB page is in the window. The window's placement is an open item (section 6). Games that save or load data use the same addresses as Build A.
+- Build B: 512 KB of cart SRAM, built from one period 4 Mbit x8 SRAM. The 68000 still sees the same 128 KB window at $3E0000–$3FFFFF. A dedicated SRAM bank latch, separate from the ROM latch (3.1, 3.9), selects which 128 KB page is in the window. The window is reserved at $3E0000 (section 6, decision 8). Games that save or load data use the same addresses as Build A.
 - Period plausibility: bank-selected SRAM windows were a common cartridge technique.
 
 ### 3.8 SVP external memory path
@@ -76,7 +76,7 @@ Each change lists the reason and why a 1994 team could have built it.
 
 ### 3.9 ROM capacity
 - Stock: cart ROM at $000000–$3FFFFF, a 4 MB window.
-- Build B: 8 MB default ROM, built from two period 32 Mbit mask ROMs. The 68000 still sees a 4 MB window at $000000–$3FFFFF, and the bank latch (3.1) selects which 4 MB page is in it. 16 MB is out of scope for v1.0 unless period mask ROM sizes and cost are checked.
+- Build B: 8 MB default ROM, built from two period 32 Mbit mask ROMs. The 68000 still sees a 4 MB window at $000000–$3FFFFF, and the bank latch (3.1) selects which 4 MB page is in it. The top 128 KB of that window is the reserved save window (decision 8), so ROM banks use $000000–$3DFFFF. 16 MB is out of scope for v1.0 unless period mask ROM sizes and cost are checked.
 - Period plausibility: the bank latch is standard. 32 Mbit mask ROMs and their cost are verify items.
 
 ### 3.10 VDP video memory
@@ -134,6 +134,7 @@ Every change from stock is logged here with:
 | D-10 | 4 MB main RAM at $400000–$7FFFFF (Vector map only) | 68000 bus timing | Eight 4 Mbit SRAM | Large-world games |
 | D-11 | 8 MB ROM via bank latch | Mask ROM access time | Two 32 Mbit mask ROMs | Large ROM games |
 | D-12 | Sega CD program RAM expanded to 4 MB, and 32X RAM to 2 MB | Sub-CPU and SH-2 limits | SRAM and DRAM/SDRAM | Large CD and 32X games |
+| D-13 | SH-2 arbitrated access to main RAM via 68000 bus grant | 68000 bus timing outside grants | Arbiter PAL, bus request/grant | Shared-data and bulk-transfer games |
 
 ## 6. Decisions
 
@@ -145,9 +146,8 @@ Every change from stock is logged here with:
 6. **Memory ceiling:** Build B uses the sizes in 3.6, 3.7, 3.9, and 3.11 as its memory target, to leave room for development. VRAM stays at 64 KB (3.10). Larger sizes need a period-part check first.
 7. **License and distribution:** the emulator is free and not sold. The base is PicoDrive under its non-commercial license, so the upstream LICENSE must be read before forking. Selling licensed software that runs on the platform is a separate decision for later.
 
-### Open items (need a decision before v1.0)
-- **Save window vs banked ROM (3.7, 3.9):** the 4 MB ROM window at $000000–$3FFFFF includes the save window at $3E0000–$3FFFFF. Options: (a) reserve the top 128 KB of the window for SRAM, and cap ROM banks below it; (b) move the save window out of the ROM window. Option (b) changes the save header and the stock-compatible save address, so it needs your call.
-- **SH-2 access to main RAM (3.6):** arbitrated access, mailbox-only, or read-only. Needs a decision.
+8. **Save window vs banked ROM (3.7, 3.9):** the top 128 KB of the 4 MB ROM window, $3E0000–$3FFFFF, is reserved for save RAM. ROM banks use $000000–$3DFFFF on every page. The save window keeps its stock address, so the header and Build A saves are unchanged. The save window has its own enable, with priority over the ROM latch, so a write there can never reach a ROM bank. Cost: about 256 KB of ROM capacity, leaving about 7.75 MB usable from 8 MB.
+9. **SH-2 access to main RAM (3.6):** arbitrated access. The SH-2 gets read and write access to a defined block of main RAM, granted by the arbiter, which holds the 68000 on its bus request line only during the grant. Shared data uses the SH-2's cache-through address range to avoid stale copies. The mailbox (3.4) stays for commands and signals. The grant length is logged as D-13.
 
 Naming notes:
 - "DSP" is used because the platform's DSP is the SVP. The spec names the SVP explicitly wherever the chip is meant.
@@ -165,6 +165,8 @@ Naming notes:
 - D-10: a 4 MB main RAM test passes across the full range in the Vector map.
 - D-11: an 8 MB ROM test reads every 4 MB page through the latch.
 - D-12: a Sega CD and 32X RAM test passes across the expanded ranges.
+- D-13: the SH-2 reads and writes a shared main RAM block through the grant, and 68000 timing is unchanged outside grants.
+- Save window: ROM bank reads stop at $3DFFFF, and save reads and writes at $3E0000 are unaffected by bank selection.
 
 ## 8. Next steps
 
