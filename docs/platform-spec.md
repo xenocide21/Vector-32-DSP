@@ -86,7 +86,7 @@ Each change lists the reason and why a 1994 team could have built it.
 
 ### 3.11 Sega CD and 32X RAM expansion
 - Stock: Sega CD sub-CPU program RAM, Word RAM, and PCM RAM at their stock sizes (verify). 32X SH-2-side RAM at 256 KB.
-- Build B: Sega CD program RAM expanded to 2 MB, built from four period 4 Mbit x8 SRAMs and mapped in the sub-CPU's own address space through a bank latch. 32X SH-2-side RAM expanded to 2 MB, built from period DRAM or SDRAM (verify). Word RAM and PCM RAM keep their stock sizes.
+- Build B: Sega CD program RAM expanded to 4 MB, built from eight period 4 Mbit x8 SRAMs and mapped in the sub-CPU's own address space, which has room for it. The main CPU still sees only its bank-selected window into this RAM (verify the stock window). 32X SH-2-side RAM expanded to 2 MB, built from period DRAM or SDRAM (verify). Word RAM and PCM RAM keep their stock sizes.
 - Period plausibility: only the RAM chips change. The sub-CPU and SH-2 limits stay. SDRAM existed by 1993 (verify).
 
 ### 3.12 RAM speed grades and PAL decoding
@@ -102,7 +102,7 @@ Each change lists the reason and why a 1994 team could have built it.
 
 Every part used by Build B must appear in a list with its date and speed grade. The list is part of this spec. Items marked "verify" need a datasheet check before v1.0.
 
-- 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (eight parts), 3.7 (one part), and 3.11 (four parts).
+- 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (eight parts), 3.7 (one part), and 3.11 (eight parts).
 - 32 Mbit mask ROM, period availability and cost: verify. Used for 3.9 (two parts).
 - SDRAM or DRAM for the 32X's 2 MB RAM: verify (3.11). Speed grade must meet the SH-2 bus timing (3.12).
 - Speed grades for every RAM and decoder part: verify (3.12).
@@ -133,7 +133,7 @@ Every change from stock is logged here with:
 | D-09 | External RAM or ROM on SVP bus | SVP internal RAM | Decoder PAL | SVP games needing more data |
 | D-10 | 4 MB main RAM at $400000–$7FFFFF (Vector map only) | 68000 bus timing | Eight 4 Mbit SRAM | Large-world games |
 | D-11 | 8 MB ROM via bank latch | Mask ROM access time | Two 32 Mbit mask ROMs | Large ROM games |
-| D-12 | Sega CD program RAM and 32X RAM expanded to 2 MB | Sub-CPU and SH-2 limits | SRAM and DRAM/SDRAM | Large CD and 32X games |
+| D-12 | Sega CD program RAM expanded to 4 MB, and 32X RAM to 2 MB | Sub-CPU and SH-2 limits | SRAM and DRAM/SDRAM | Large CD and 32X games |
 
 ## 6. Decisions
 
