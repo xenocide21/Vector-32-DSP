@@ -105,15 +105,15 @@ Every part used by Build B must appear in a list with its date and speed grade. 
 - 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (eight parts), 3.7 (one part), and 3.11 (eight parts). Period existence is not yet checked against a datasheet.
 - 32 Mbit mask ROM: period availability verified (a 40 Mbit Genesis cartridge, Super Street Fighter II, shipped in 1994). Cost: verify. Used for 3.9 (two parts).
 - 32X SDRAM: the 32X's own 256 KB of SDRAM is verified. The 2 MB expansion for 3.11 is verify. Speed grade must meet the SH-2 burst timing (3.12).
-- VDP VRAM: external DRAM verified (3.10). VDP address width: verify.
-- Sega CD RAM: totals verified (512 KB program, 256 KB Word RAM, 64 KB PCM). One parts list shows eight 64K x 4 program RAM chips (256 KB total), which conflicts with the 512 KB total. The official totals take precedence. Verify the chip count before v1.0.
+- VDP VRAM: external DRAM verified (3.10). Size verified at 64 KB, held in two 64K x 4 DRAM chips on a 16-bit bus. The VDP address register is 14 bits, which covers 64 KB in word addresses. The VDP address width is verified.
+- Sega CD RAM: totals verified (512 KB program, 256 KB Word RAM, 64 KB PCM). One parts list shows eight 64K x 4 program RAM chips (256 KB total), which conflicts with the 512 KB total. The official totals take precedence. Verify the chip count before v1.0. Checked 2026-12-06: Sega Retro and Retrosix give 512 KB program RAM built from one 256K x 16 part or four 256K x 4 parts. A retrotechcollection parts list gives eight 64K x 4 chips (256 KB), so that source conflicts. Still open: confirm the chip count from a board scan.
 - Sega CD sub-CPU clock: 12.5 MHz verified.
 - Speed grades for every RAM and decoder part: verify (3.12).
 - Cart SRAM window (128 KB at $3E0000): a mapping, not a chip. The 512 KB part is listed above (3.7).
 - Bank latch: 74-series octal latch, standard.
 - Decoder PALs (for example, 22V10-class): standard. Speed grade: verify.
 - Dual-port or shared SRAM for the mailbox: verify. The Sega CD gate array already uses dual-ported Word RAM, which shows the technique existed in 1992.
-- SVP external bus timing: verify. Not yet checked.
+- SVP external bus timing: verify. Not yet checked (not searched this session).
 
 ## 5. Deviation log
 
