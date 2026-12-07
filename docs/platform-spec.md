@@ -22,7 +22,7 @@ Status: draft for review. Emulation only. Designed as if the hardware could be b
 | SH-2 x2 (32X) | 32-bit CPUs | 23.01136 MHz, internal cache and timing |
 | SVP (SSP1601 core) | DSP | Stock clock, instruction set, and internal RAM. Internal RAM does not change. |
 
-Build B adds external memory (section 3.6 to 3.8). It does not change any chip's internal RAM.
+Build B adds external memory (section 3.6 to 3.11). It does not change any chip's internal RAM.
 
 Every change in section 3 must leave these numbers alone.
 
@@ -42,7 +42,7 @@ Each change lists the reason and why a 1994 team could have built it.
 
 ### 3.2 Save RAM path
 - Stock: 68000 only, using the 32X RV-bit protocol.
-- Build B: unchanged. The SH-2 does not reach cart SRAM directly (see section 6).
+- Build B: unchanged. The SH-2 does not reach cart SRAM directly (see section 6, decision 2).
 
 ### 3.3 Word RAM handoff
 - Stock: ownership switches through a register handshake that stalls both CPUs.
@@ -56,17 +56,17 @@ Each change lists the reason and why a 1994 team could have built it.
 
 ### 3.5 SVP to 32X link
 - Stock: no link. The SVP is incompatible with the 32X (per public sources, unconfirmed mechanism).
-- Build B: the SVP and 32X share a mailbox through the arbiter in 3.4. The SVP's own bus is not changed.
+- Build B: the SVP and 32X share a mailbox through the arbiter in 3.4. The SVP's bus protocol is not changed. Memory attached to that bus may change (3.8).
 - Period plausibility: same as 3.4.
 
 ### 3.6 Main work RAM (68000 side)
 - Stock: 64 KB of work RAM at $FF0000. No large external RAM.
-- Build B: 4 MB of external main RAM, built from eight period 4 Mbit x8 SRAMs (512 KB each). It is mapped at $400000–$7FFFFF in the Vector map. That range is Sega CD expansion space in stock Mode 1, so the Vector map moves that window. Stock mode keeps it. The 64 KB work RAM at $FF0000 stays. The SH-2 reaches main RAM through the arbiter (3.3).
+- Build B: 4 MB of external main RAM, built from eight period 4 Mbit x8 SRAMs (512 KB each). It is mapped at $400000–$7FFFFF in the Vector map. That range is Sega CD expansion space in stock Mode 1, so the Vector map moves that window. Stock mode keeps it. The 64 KB work RAM at $FF0000 stays. The SH-2's access to main RAM is an open item (section 6).
 - Period plausibility: 4 Mbit SRAM existed by the mid-1990s. Cost is a design concern, not a period-availability one. Speed grade: verify.
 
 ### 3.7 Expanded cartridge SRAM with a banked window
 - Stock: 128 KB of save RAM at $3E0000–$3FFFFF, accessed from the 68000 only.
-- Build B: 512 KB of cart SRAM, built from one period 4 Mbit x8 SRAM. The 68000 still sees the same 128 KB window at $3E0000–$3FFFFF. A bank latch (3.1) selects which 128 KB page is in the window. Games that save or load data use the same addresses as Build A.
+- Build B: 512 KB of cart SRAM, built from one period 4 Mbit x8 SRAM. The 68000 still sees the same 128 KB window at $3E0000–$3FFFFF. A dedicated SRAM bank latch, separate from the ROM latch (3.1, 3.9), selects which 128 KB page is in the window. The window's placement is an open item (section 6). Games that save or load data use the same addresses as Build A.
 - Period plausibility: bank-selected SRAM windows were a common cartridge technique.
 
 ### 3.8 SVP external memory path
@@ -106,7 +106,7 @@ Every part used by Build B must appear in a list with its date and speed grade. 
 - 32 Mbit mask ROM, period availability and cost: verify. Used for 3.9 (two parts).
 - SDRAM or DRAM for the 32X's 2 MB RAM: verify (3.11). Speed grade must meet the SH-2 bus timing (3.12).
 - Speed grades for every RAM and decoder part: verify (3.12).
-- 128 KB SRAM for the stock cart window: verify.
+- Cart SRAM window (128 KB at $3E0000): a mapping, not a chip. The 512 KB part is listed above (3.7).
 - Bank latch: 74-series octal latch, standard.
 - Decoder PALs (for example, 22V10-class): standard. Speed grade: verify.
 - Dual-port or shared SRAM for the mailbox: verify.
@@ -128,7 +128,7 @@ Every change from stock is logged here with:
 | D-04 | Word RAM arbiter | 68000/SH-2 bus timing | PAL arbiter | CD + 32X games |
 | D-05 | Mailbox and interrupt routing | Interrupt timing | Dual-port SRAM | Multi-CPU games |
 | D-06 | Latch wait states at SH-2 speed (if needed) | SH-2 timing | Wait-state logic | SH-2 games using banked ROM |
-| D-07 | 1 MB shared external work RAM | Chip speed unchanged | Two 4 Mbit SRAM | Large-world games |
+| D-07 | Withdrawn: superseded by D-10 (main RAM is 4 MB, not 1 MB) | – | – | – |
 | D-08 | 512 KB cart SRAM with banked 128 KB window | SRAM access time | Bank latch | Save and bulk-data games |
 | D-09 | External RAM or ROM on SVP bus | SVP internal RAM | Decoder PAL | SVP games needing more data |
 | D-10 | 4 MB main RAM at $400000–$7FFFFF (Vector map only) | 68000 bus timing | Eight 4 Mbit SRAM | Large-world games |
@@ -145,6 +145,10 @@ Every change from stock is logged here with:
 6. **Memory ceiling:** Build B uses the sizes in 3.6, 3.7, 3.9, and 3.11 as its memory target, to leave room for development. VRAM stays at 64 KB (3.10). Larger sizes need a period-part check first.
 7. **License and distribution:** the emulator is free and not sold. The base is PicoDrive under its non-commercial license, so the upstream LICENSE must be read before forking. Selling licensed software that runs on the platform is a separate decision for later.
 
+### Open items (need a decision before v1.0)
+- **Save window vs banked ROM (3.7, 3.9):** the 4 MB ROM window at $000000–$3FFFFF includes the save window at $3E0000–$3FFFFF. Options: (a) reserve the top 128 KB of the window for SRAM, and cap ROM banks below it; (b) move the save window out of the ROM window. Option (b) changes the save header and the stock-compatible save address, so it needs your call.
+- **SH-2 access to main RAM (3.6):** arbitrated access, mailbox-only, or read-only. Needs a decision.
+
 Naming notes:
 - "DSP" is used because the platform's DSP is the SVP. The spec names the SVP explicitly wherever the chip is meant.
 - The name avoids Sega marks (Genesis, Mega Drive, 32X, Sega, Virtua). "32" on its own is a number, but next to a Mega Drive compatibility claim it may read as a 32X product. Get a trademark review before publishing.
@@ -156,7 +160,6 @@ Naming notes:
 - D-01: a 32X + SVP test ROM runs with the moved register.
 - D-02: a ROM over 4 MB reads correctly through the latch, with no extra instructions for the bank switch.
 - D-04: a Word RAM handoff test passes under the arbiter.
-- D-07: a 1 MB work RAM test passes across both CPU sides.
 - D-08: a save test reads and writes all four 128 KB pages of the banked SRAM.
 - D-09: an SVP test reads and writes external RAM and leaves internal RAM unchanged.
 - D-10: a 4 MB main RAM test passes across the full range in the Vector map.
