@@ -1,20 +1,28 @@
 # Boot ROMs and BIOS for Vector 32 DSP
 
-Source for the Vector boot ROMs and BIOS is the Orion BIOS collection (xenocide21/orion-bios, MIT, commit 3e820a0). Orion's collection already has a boot screen that starts the game after the Orion logo. Vector's Sega-side BIOS builds on it.
+## What has a BIOS
 
-## Scope
+- **Sega CD (Mega CD):** has a boot ROM, 128 KB, which runs before a disc loads. This is the only Sega-side BIOS in the platform. It is the target for Orion-CD-Bios.
+- **Mega Drive / Genesis:** no BIOS in the sense used here. It has no boot ROM that a user loads or replaces.
+- **32X:** no BIOS of its own. The SH-2 pair starts from its cartridge or the CD boot path.
 
-- Mega Drive / Genesis boot ROM with the stock-compatible map.
-- Sega CD (Mega CD) boot ROM: the custom boot ROM replaces the stock 128 KB boot ROM and carries the Orion logo and sound. It must not contain Sega code.
-- 32X boot ROM for the SH-2 pair.
-- Vector-specific firmware for the expanded map (3.6 to 3.11 in the spec).
+## Orion-CD-Bios
+
+Orion-CD-Bios is an open source Sega CD boot ROM that replaces the stock one. It must:
+
+- Run on a real Sega CD after the ROM is flashed or replaced. It is not an emulator-only file.
+- Contain no Sega code. The boot ROM is written from public hardware information, with clean-room code.
+- Include the boot animation and boot audio from the Orion project, modeled on the PS1 BIOS approach in the orion-bios repo (ps1/, MIT, OpenBIOS based).
+- Fit the stock boot ROM size. The Sega CD boot ROM is 128 KB, and the board's socket takes a 27C1024 or 27C210 class part (Retrosix lists these). Keep the image at 128 KB.
+
+The orion-bios repo already holds the PS1 layout and build approach (xenocide21/orion-bios, MIT, commit 3e820a0). Orion-CD-Bios should be its own repository. The name and location are the owner's decision.
 
 ## Licenses
 
-- Orion code is MIT (see the orion-bios LICENSE). Vector boot ROM source will use the same terms.
-- The Vector BIOS is a separate file from the emulator. Its MIT license is compatible with the emulator's free, non-commercial terms.
-- Do not include Sega's ROMs or BIOS files. Stock compatibility runs user-supplied BIOS only (see spec section 9).
+- Orion-CD-Bios: MIT, like the other Orion BIOS files.
+- It is a separate file from the emulator. Its MIT license does not conflict with the emulator's free, non-commercial terms.
+- No Sega ROMs, BIOS files, or copyrighted material are included (spec section 9).
 
 ## Status
 
-Not started on the Vector BIOS. The orion-bios repo has folders for other systems but none yet for Genesis, Sega CD, or 32X.
+Not started. The next step is the hardware requirements for the boot ROM (sub-CPU start, Word RAM handoff, CD-ROM decoder access through the LC8951-compatible interface, and disc header checks), from public sources.
