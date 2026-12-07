@@ -80,20 +80,20 @@ Each change lists the reason and why a 1994 team could have built it.
 - Period plausibility: the bank latch is standard. 32 Mbit mask ROMs and their cost are verify items.
 
 ### 3.10 VDP video memory
-- Stock: 64 KB of VRAM, external to the VDP chip (verify). The VDP's address width caps VRAM at 64 KB for any VDP.
+- Stock: 64 KB of VRAM in external DRAM chips (verified: two 64K x 4 parts on the Genesis board). The VDP's address width caps VRAM at 64 KB for any VDP (address width: verify).
 - Build B: VRAM stays at 64 KB. More VRAM would need a different VDP address width, which the design rule forbids. The extra main RAM (3.6) is available to the CPUs. It reaches VRAM by CPU copy or DMA, as on stock hardware.
 - Period plausibility: not applicable. The limit is the chip's address width. Verify the VDP address width and the external VRAM against the VDP reference.
 
 ### 3.11 Sega CD and 32X RAM expansion
-- Stock: Sega CD sub-CPU program RAM, Word RAM, and PCM RAM at their stock sizes (verify). 32X SH-2-side RAM at 256 KB.
+- Stock: Sega CD sub-CPU program RAM 512 KB, Word RAM 256 KB, PCM RAM 64 KB. Official totals are 6 Mbit for program and Word RAM and 512 Kbit for PCM (verified). One parts list gives a different program RAM chip count (see section 4). 32X SH-2-side RAM at 256 KB.
 - Build B: Sega CD program RAM expanded to 4 MB, built from eight period 4 Mbit x8 SRAMs and mapped in the sub-CPU's own address space, which has room for it. The main CPU still sees only its bank-selected window into this RAM (verify the stock window). 32X SH-2-side RAM expanded to 2 MB, built from period DRAM or SDRAM (verify). Word RAM and PCM RAM keep their stock sizes.
 - Period plausibility: only the RAM chips change. The sub-CPU and SH-2 limits stay. SDRAM existed by 1993 (verify).
 
 ### 3.12 RAM speed grades and PAL decoding
 - Rule: each RAM's speed grade is chosen from the bus timing of the CPU that uses it. The fastest available part is not the default. A faster part gives no benefit to a CPU whose bus cycle is already longer than the part's access time.
-- 68000 main RAM (3.6, 7.6 MHz): the bus cycle is about 0.5 µs, so a period 150 to 200 ns SRAM should run with no wait states. The exact timing margin is a verify item.
-- Sega CD sub-CPU RAM (3.11): the sub-CPU's clock is verify (about 12.5 MHz), so period SRAM at 150 ns or faster should run with no wait states.
-- SH-2 RAM (3.11, 23 MHz): this is the case where faster RAM matters. Use the fastest period SDRAM or SRAM that meets the SH-2 bus timing. Use burst access where the SH-2 supports it. Any wait states are logged as D-06.
+- 68000 main RAM (3.6, 7.6 MHz): the bus cycle is about 0.5 µs, so a period 150 to 200 ns SRAM should run with no wait states. Stock cartridge ROM is mostly 200 ns parts, which matches this range (verified). The exact timing margin is a verify item.
+- Sega CD sub-CPU RAM (3.11): the sub-CPU runs at 12.5 MHz (verified), so period SRAM at 150 ns or faster should run with no wait states.
+- SH-2 RAM (3.11, 23 MHz): this is the case where faster RAM matters. Use the fastest period SDRAM or SRAM that meets the SH-2 bus timing. The 32X's SDRAM takes about 12 cycles per burst read and 2 cycles per write, and writes do not burst (per 32X hardware notes), so use burst reads for bulk data. Any wait states are logged as D-06.
 - Cart SRAM (3.7): a period part at the 68000's timing is enough. Save data is not speed-critical.
 - PAL and 74-series decoders: use PAL 22V10-class or faster parts for chip-select and bank decoding on the critical path. A slow decoder adds delay on every access, so decode speed matters more than RAM speed for the latched windows (3.1, 3.9).
 - Period plausibility: period SRAM and SDRAM existed in these speed grades. Speed grade for each part is a verify item in section 4.
@@ -102,15 +102,18 @@ Each change lists the reason and why a 1994 team could have built it.
 
 Every part used by Build B must appear in a list with its date and speed grade. The list is part of this spec. Items marked "verify" need a datasheet check before v1.0.
 
-- 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (eight parts), 3.7 (one part), and 3.11 (eight parts).
-- 32 Mbit mask ROM, period availability and cost: verify. Used for 3.9 (two parts).
-- SDRAM or DRAM for the 32X's 2 MB RAM: verify (3.11). Speed grade must meet the SH-2 bus timing (3.12).
+- 4 Mbit x8 SRAM (512 KB), period speed grade: verify. Used for 3.6 (eight parts), 3.7 (one part), and 3.11 (eight parts). Period existence is not yet checked against a datasheet.
+- 32 Mbit mask ROM: period availability verified (a 40 Mbit Genesis cartridge, Super Street Fighter II, shipped in 1994). Cost: verify. Used for 3.9 (two parts).
+- 32X SDRAM: the 32X's own 256 KB of SDRAM is verified. The 2 MB expansion for 3.11 is verify. Speed grade must meet the SH-2 burst timing (3.12).
+- VDP VRAM: external DRAM verified (3.10). VDP address width: verify.
+- Sega CD RAM: totals verified (512 KB program, 256 KB Word RAM, 64 KB PCM). One parts list shows eight 64K x 4 program RAM chips (256 KB total), which conflicts with the 512 KB total. The official totals take precedence. Verify the chip count before v1.0.
+- Sega CD sub-CPU clock: 12.5 MHz verified.
 - Speed grades for every RAM and decoder part: verify (3.12).
 - Cart SRAM window (128 KB at $3E0000): a mapping, not a chip. The 512 KB part is listed above (3.7).
 - Bank latch: 74-series octal latch, standard.
 - Decoder PALs (for example, 22V10-class): standard. Speed grade: verify.
-- Dual-port or shared SRAM for the mailbox: verify.
-- SVP external bus timing: verify.
+- Dual-port or shared SRAM for the mailbox: verify. The Sega CD gate array already uses dual-ported Word RAM, which shows the technique existed in 1992.
+- SVP external bus timing: verify. Not yet checked.
 
 ## 5. Deviation log
 
@@ -144,7 +147,7 @@ Every change from stock is logged here with:
 4. **Name:** Vector-32-DSP. The spec is the Vector-32-DSP Architecture 1.0 specification, and the dev kit is the Vector SDK.
 5. **Banking:** hardware bank latches are the default. Software banking is not used in Build B.
 6. **Memory ceiling:** Build B uses the sizes in 3.6, 3.7, 3.9, and 3.11 as its memory target, to leave room for development. VRAM stays at 64 KB (3.10). Larger sizes need a period-part check first.
-7. **License and distribution:** the emulator is free and not sold. The base is PicoDrive under its non-commercial license, so the upstream LICENSE must be read before forking. Selling licensed software that runs on the platform is a separate decision for later.
+7. **License and distribution:** the emulator is free and not sold. Libretro lists PicoDrive under MAME-based non-commercial terms. The MAME license is BSD-like, requires source to be redistributed when changed, and adds a non-commercial clause. The SVP code in the related Genesis Plus GX core carries separate non-commercial terms from the same original author, so PicoDrive's SVP code needs its own check. The raw LICENSE file could not be fetched in this session (rate-limited), so the exact text must be read before forking. Selling licensed software that runs on the platform is a separate decision for later.
 
 8. **Save window vs banked ROM (3.7, 3.9):** the top 128 KB of the 4 MB ROM window, $3E0000–$3FFFFF, is reserved for save RAM. ROM banks use $000000–$3DFFFF on every page. The save window keeps its stock address, so the header and Build A saves are unchanged. The save window has its own enable, with priority over the ROM latch, so a write there can never reach a ROM bank. Cost: about 256 KB of ROM capacity, leaving about 7.75 MB usable from 8 MB.
 9. **SH-2 access to main RAM (3.6):** arbitrated access. The SH-2 gets read and write access to a defined block of main RAM, granted by the arbiter, which holds the 68000 on its bus request line only during the grant. Shared data uses the SH-2's cache-through address range to avoid stale copies. The mailbox (3.4) stays for commands and signals. The grant length is logged as D-13.
