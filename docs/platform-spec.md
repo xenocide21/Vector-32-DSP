@@ -1,6 +1,6 @@
-# Vector-32-DSP Platform Spec v0.2 (DRAFT, not frozen)
+# Vector-32-DSP Platform Spec v1.0 (frozen 2026-12-06)
 
-Status: draft for review. Emulation only. Designed as if the hardware could be built from period parts. Not frozen until the "verify" items in section 4 are checked.
+Status: frozen as v1.0 on 2026-12-06. Emulation only. Designed as if the hardware could be built from period parts. Before publication, still open: the test runs in section 7 (no emulator build exists yet), the trademark review of the name (section 6), the Sega CD program RAM chip count (section 4), and the libpicofe build check (docs/licensing.md). Changes after this point go in a new version.
 
 ## 0. Scope and rules
 
@@ -115,7 +115,7 @@ Every part used by Build B must appear in a list with its date and speed grade. 
 - Cart SRAM window (128 KB at $3E0000): a mapping, not a chip. The 512 KB part is listed above (3.7).
 - Bank latch: 74-series octal latch, standard.
 - Decoder PALs (for example, 22V10-class): standard. Speed grade: verify.
-- Dual-port SRAM for the mailbox: decided (decision 14), IDT7134 x2. The Sega CD gate array already uses dual-ported Word RAM, which shows the technique existed in 1992.
+- Dual-port SRAM for the mailbox: decided (decision 14), IDT7134 x2. Datasheets (IDT, 1996 and 1998 revisions) confirm 4K x 8 at 55 ns. Period availability in 1994 is not confirmed. The Sega CD gate array already uses dual-ported Word RAM, which shows the technique existed in 1992.
 - SVP external bus timing: decided (decision 12). Confirm with test D-09.
 
 ## 5. Deviation log
@@ -184,10 +184,10 @@ Naming notes:
 
 ## 8. Next steps
 
-1. Verify the "verify" items in section 4 against datasheets.
-2. Read the PicoDrive license (done, see docs/licensing.md). Fetch the submodules and check their licenses.
-3. Confirm the publication scope in section 9.
-4. Freeze v1.0, then start the emulator fork.
+1. Run the test plan (section 7) on the emulator build.
+2. Confirm the Sega CD program RAM chip count from a board scan.
+3. Do the trademark review of "Vector-32-DSP" before publication.
+4. Confirm the publication scope in section 9.
 
 ## 9. Publication scope (to confirm)
 
