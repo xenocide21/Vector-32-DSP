@@ -185,8 +185,7 @@ Naming notes:
 ## 8. Next steps
 
 1. Run the test plan (section 7) on the emulator build.
-2. Confirm the Sega CD program RAM chip count from a board scan.
-4. Confirm the publication scope in section 9.
+2. Confirm the publication scope in section 9.
 
 ## 9. Publication scope (to confirm)
 
